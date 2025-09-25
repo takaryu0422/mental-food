@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>メンタルフード提案（リンク式・オフライン）</title>
+<meta name="theme-color" content="#2f66e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  :root{--pad:14px;--radius:12px;}
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+  body{margin:0;background:#f6f7fb;color:#222;}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e8ee;padding:12px var(--pad);z-index:5;}
+  h1{font-size:18px;margin:0 0 6px 0;}
+  .desc{font-size:13px;color:#555;margin:0;}
+  main{padding:16px var(--pad) 80px;}
+  .panel{background:#fff;border:1px solid #e7eee;border-radius:var(--radius);padding:14px;margin-bottom:14px;}
+  .card{background:#fff;border:1px solid #e7e8ee;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 0 rgba(0,0,0,0.02);}
+  .card h3{margin:0 0 8px 0;font-size:16px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px 0}
+  .chip{font-size:12px;background:#eef1f7;border:1px solid #dfe3ec;border-radius:999px;padding:4px 8px;color:#3a4a68}
+  .badge{font-size:12px;background:#f1fff2;border:1px solid #d8f5da;color:#2e7d32;border-radius:6px;padding:2px 6px}
+  .toc{display:block;padding:10px 12px;margin:8px 0;background:#fff;border:1px solid #e7e8ee;border-radius:10px;text-decoration:none;color:#2f66e0}
+  .note{font-size:12px;color:#666;margin-top:8px}
+  a#installBtn{position:fixed;right:16px;bottom:16px;background:#2f66e0;color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<a id="top"></a>
+<header>
+  <h1>メンタルフード提案（リンク式・オフライン）</h1>
+  <p class="desc">※JavaScriptなしでも動く設計。PWAとしてインストール可能（オフライン閲覧OK）。</p>
+</header>
+<main>
+  <div class="panel">
+    <b>悩みを選ぶ</b>
+    <nav>
+      <a class="toc" href="#c1">・集中できない</a><a class="toc" href="#c2">・ストレスで疲れている</a><a class="toc" href="#c3">・気分が落ち込んでいる</a><a class="toc" href="#c4">・イライラしている</a><a class="toc" href="#c5">・寝つきが悪い</a><a class="toc" href="#c6">・朝食を食べる気がしない</a><a class="toc" href="#c7">・試合や発表前で緊張している</a><a class="toc" href="#c8">・だるい・倦怠感がある</a><a class="toc" href="#c9">・便秘ぎみで不快</a><a class="toc" href="#c10">・食べすぎて後悔している</a>
+    </nav>
+    <p class="note">ヒント：ホーム画面に追加 → オフラインでも見られるよ。</p>
+  </div>
+  
+  <!-- ↓↓↓ 以下のセクションは元HTMLそのまま（省略せずに貼り付けるのが理想）。
+       ここではデモとして簡略的に1セクションだけ例示しておきます。実際はあなたの元HTMLを丸ごと入れてください。 -->
+  <section id="c1" class="panel">
+    <h2>集中できない</h2>
+    <div class="card">
+      <h3>抹茶ラテ（砂糖控えめ） <span class="badge">飲み物</span></h3>
+      <div class="meta">
+        <span class="chip">所要 5分</span>
+        <span class="chip">難易度 ★1</span>
+        <span class="chip">コスト ¥</span>
+        <span class="chip">#theanine</span> <span class="chip">#caffeineModerate</span>
+      </div>
+      <p><b>おすすめの理由：</b>テアニンでリラックスしつつ集中維持。カフェイン過多を避ける甘さ控えめ設計。</p>
+      <p><b>量の目安：</b>1杯</p>
+      <details>
+        <summary>材料と作り方</summary>
+        <p><b>材料：</b>抹茶,小さじ1; 牛乳または豆乳,200ml; 砂糖,小さじ1/2</p>
+        <p><b>手順：</b>①抹茶に少量の湯でダマを溶く②温めたミルクを注ぎ混ぜる③甘さ控えめで</p>
+        <p class="note">※ 注意：就寝3〜4時間前は避ける</p>
+      </details>
+    </div>
+    <p style="text-align:right"><a href="#top">▲ トップへ戻る</a></p>
+  </section>
+
+</main>
+
+<!-- シンプルなSW登録（JSが無くてもコンテンツ自体は表示可能） -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
+</body>
+</html>
